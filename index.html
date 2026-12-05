@@ -91,6 +91,74 @@
     .closing p{margin:8px 0 3px;font-size:16px;font-style:italic}
     .closing small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#dfc78f}
     @keyframes softGlow{50%{opacity:.55;text-shadow:0 0 15px #f1cf7c}}
+
+    :root{color-scheme:light;--gold:#b88b45;--gold2:#d6b878;--ink:#5b4630;--paper:#fbf4e7}
+    html{background:#f5eddf}
+    body{color:#5a4632;background:radial-gradient(ellipse at 50% 5%,#fffdf8 0%,transparent 55%),linear-gradient(145deg,#f8f0e3 0%,#efe3cf 55%,#f8f1e6 100%)}
+    .ambient .spark{background:#c89e59;box-shadow:0 0 9px 2px #d6b878}
+    .ambient .petal{background:linear-gradient(135deg,#ead8b7,#c9a56e)}
+    .intro{color:#9c753c}
+    .envelope-wrap{filter:drop-shadow(0 16px 24px #8c6b3b35)}
+    .envelope{background:linear-gradient(145deg,#fffdf7,#eadfc9)}
+    .pocket{background:linear-gradient(135deg,#fffaf0,#e8dcc5)}
+    .pocket:before,.pocket:after{background:linear-gradient(145deg,transparent 49.5%,#d9c7a4 50%,#fff8e9 51%,transparent 52%)}
+    .pocket:after{background:linear-gradient(35deg,transparent 49.5%,#d9c7a4 50%,#fff8e9 51%,transparent 52%)}
+    .pocket-card{display:block;height:80%;top:8%;border:1px solid #d4b77e;background:linear-gradient(145deg,#fffdf8,#f5ead5);box-shadow:0 5px 18px #80643a33}
+    .flap:before{background:linear-gradient(150deg,#fffdf7,#e9dcc2);border-color:#d5c29c}
+    .seal{color:#68491f;background:radial-gradient(circle at 35% 28%,#fff5d4 0%,#dfbd76 30%,#b98942 62%,#f6dfa5 78%,#9b6d2c 100%)}
+    .hint{color:#98703a}
+    .opened-card{width:min(94vw,470px)}
+    .opened-card .ivory-card{width:100%;padding:12px;border-radius:12px;background:#f8efdf;box-shadow:0 0 0 1px #c9a768,0 14px 42px #8a6a3b33,0 0 25px #d5b67533}
+    .ivory-frame{position:relative;overflow:hidden;min-height:0;padding:24px 19px 20px;text-align:center;color:#49341f;background:radial-gradient(ellipse at 50% 10%,#fffdf8 0%,#f8efdE 72%);border:1px solid #c39a58;outline:1px solid #dfc99f;outline-offset:-6px}
+    .ivory-frame:before,.ivory-frame:after{content:"✿";position:absolute;color:#c8a66e;opacity:.45;font-size:35px}
+    .ivory-frame:before{top:9px;left:12px}.ivory-frame:after{bottom:9px;right:12px}
+    .card-top-ornament,.card-bottom-ornament{color:#b88b45;font-size:27px;line-height:1}
+    .card-lantern{margin:5px auto 17px;width:38px;height:45px;border:1px solid #c49a58;border-radius:45% 45% 35% 35%;display:grid;place-items:center;color:#b88b45;font-size:22px}
+    .card-host{font-size:clamp(12px,3.2vw,15px);line-height:1.45;letter-spacing:.02em}
+    .card-rule{display:flex;align-items:center;gap:10px;margin:13px auto;color:#b88b45;font-size:18px;max-width:85%}
+    .card-rule:before,.card-rule:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#c49a58)}
+    .card-rule:after{transform:scaleX(-1)}
+    .card-invite{font-size:clamp(13px,3.4vw,16px);line-height:1.5}
+    .bride-name,.groom-name{font-weight:normal;color:#694522;margin:8px 0;font-family:"Palatino Linotype",Georgia,serif}
+    .bride-name{font-size:clamp(31px,8vw,46px);font-style:italic;line-height:1.08}
+    .card-with{font-size:14px;font-style:italic;color:#a27b43}
+    .groom-name{font-size:clamp(22px,5.7vw,31px);font-style:italic;line-height:1.15}
+    .card-date{font-size:clamp(18px,4.5vw,23px);margin:9px 0 13px}
+    .card-times{display:grid;grid-template-columns:1fr 1fr;max-width:300px;margin:0 auto;gap:0}
+    .card-times>div+div{border-left:1px solid #c7a36a}
+    .card-times span,.card-times strong{display:block}
+    .card-times span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9b7746}
+    .card-times strong{font-size:clamp(18px,4.6vw,23px);font-weight:normal;margin-top:3px}
+    .card-venue strong,.card-venue span{display:block}
+    .card-venue strong{font-size:clamp(19px,4.8vw,24px);font-weight:normal}
+    .card-venue span{font-size:14px;margin-top:3px}
+    .card-welcome{font-size:14px;font-style:italic;line-height:1.45;margin:13px auto 10px;max-width:310px}
+    .card-rsvp-title{display:inline-block;padding:4px 24px;margin:3px auto 7px;border-top:1px solid #c49a58;border-bottom:1px solid #c49a58;color:#8d642e;letter-spacing:.16em}
+    .card-contacts{font-size:clamp(11px,2.9vw,14px);line-height:1.65}
+    .card-bottom-ornament{margin-top:10px}
+    .details,.closing{color:#5a4632}
+    .countdown{border-color:#d4bd92;background:#fffaf1;box-shadow:inset 0 0 24px #b88b450b}
+    .eyebrow{color:#98703a}
+    .countdown h2,.detail-title{color:#694f30}
+    .count-unit{background:#f2e7d3;border-color:#dfc99f}
+    .count-unit strong{color:#8f6835}
+    .count-unit span{color:#8b7657}
+    .event-details{border-color:#d4bd92;background:#fbf5e9}
+    .time-item{background:#f2e7d3}
+    .time-item strong{color:#8f6835}
+    .time-item span{color:#8b7657}
+    .venue{color:#5a4632}.venue b{color:#815e31}
+    .closing{color:#815e31}
+    .closing .ornament{color:#b88b45}
+    .closing small{color:#98794b}
+    .btn{border-color:#c6a36b;color:#795b32;background:#fffaf1}
+    .btn:hover{background:#f5ead6}
+    .btn.primary{background:linear-gradient(135deg,#e8d3a7,#c7a36b);color:#45321c}
+    .contact .btn{background:#fffaf1}
+    .replay{color:#98703a}
+    .mute{border-color:#c6a36b;background:#fffaf1;color:#8b6634;box-shadow:0 3px 12px #80643a22}
+    .image-fallback{background:#fbf4e7;color:#49341f}
+    @media(max-width:360px){.ivory-frame{padding:21px 14px 17px}.card-host{font-size:11px}.card-contacts{font-size:10px}}
     @media(max-width:360px){body{padding-left:10px;padding-right:10px}.actions{gap:8px}.btn{font-size:12px;padding:10px 8px}.seal{width:62px;height:62px;font-size:15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
@@ -103,7 +171,7 @@
     <div class="envelope-wrap" id="envelopeTap" role="button" tabindex="0" aria-label="Open the Nikkah invitation">
       <div class="envelope" id="envelope">
         <div class="pocket">
-          <img class="pocket-card" src="./card.jpg" alt="" aria-hidden="true">
+          <div class="pocket-card" aria-hidden="true"></div>
         </div>
         <div class="flap"></div>
         <div class="seal">KF &amp; JM</div>
@@ -112,15 +180,30 @@
     <p class="hint" id="hint">Tap the seal to open</p>
 
     <section class="opened-card" id="openedCard" aria-label="Nikkah invitation card">
-      <img src="./card.jpg" alt="Nikkah Ceremony of Kaneez Fatima and Engr. Jan Muhammad Madwani, Friday 1 January 2027, Ali Palace Banquet, Qasimabad, Hyderabad." id="cardImage">
-      <div class="image-fallback" id="imageFallback">
-        <strong>Nikkah Ceremony</strong>
-        <b>Kaneez Fatima</b> with <b>Engr. Jan Muhammad Madwani</b><br>
-        Friday, 1st January 2027<br>
-        Gathering: 07:30 PM · Dinner: 09:00 PM<br>
-        Ali Palace Banquet, Qasimabad, Hyderabad, Pakistan<br><br>
-        Awaiting to welcome all family members, relatives &amp; friends.
-      </div>
+      <article class="ivory-card" id="cardImage" aria-label="Nikkah invitation card">
+        <div class="ivory-frame">
+          <div class="card-top-ornament">✧</div>
+          <div class="card-lantern">♧</div>
+          <div class="card-host">Mr. &amp; Mrs. Haji Muhammad Aslam Soomro (Late)</div>
+          <div class="card-rule"><span>✧</span></div>
+          <div class="card-invite">Invite you to the Nikkah Ceremony<br>of their beloved daughter</div>
+          <h1 class="bride-name">Kaneez Fatima</h1>
+          <div class="card-with">with</div>
+          <h2 class="groom-name">Engr. Jan Muhammad Madwani</h2>
+          <div class="card-rule"><span>❧</span></div>
+          <div class="card-date">Friday, 1st January 2027</div>
+          <div class="card-times">
+            <div><span>Gathering</span><strong>07:30 PM</strong></div>
+            <div><span>Dinner</span><strong>09:00 PM</strong></div>
+          </div>
+          <div class="card-rule"><span>✧</span></div>
+          <div class="card-venue"><strong>Ali Palace Banquet</strong><span>Qasimabad, Hyderabad, Pakistan</span></div>
+          <p class="card-welcome">Awaiting to welcome all family members, relatives &amp; friends.</p>
+          <div class="card-rsvp-title">RSVP</div>
+          <div class="card-contacts">Muhammad Akram Burdi · 0305-3109009<br>Adeel Aslam · 0336-3033836</div>
+          <div class="card-bottom-ornament">❧</div>
+        </div>
+      </article>
     </section>
 
     <section class="details" id="eventDetails" aria-label="Event details">
