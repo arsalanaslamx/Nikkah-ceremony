@@ -111,9 +111,7 @@
     <button class="replay" id="replayBtn" type="button" hidden>↺ Replay Envelope</button>
   </main>
 
-  <!-- Optional MP3 alternative: place music.mp3 in the repository root and uncomment.
-  <audio id="bgMusic" src="./music.mp3" loop></audio>
-  -->
+  <audio id="bgMusic" src="./alfaaz-clip.mp3" preload="auto" loop></audio>
 
   <script>
     (() => {
@@ -125,7 +123,8 @@
       const cardImage = document.getElementById('cardImage');
       const imageFallback = document.getElementById('imageFallback');
       const calendarBtn = document.getElementById('calendarBtn');
-      let opened = false, audioCtx = null, master = null, melodyTimer = null, muted = false;
+      const bgMusic = document.getElementById('bgMusic');
+      let opened = false, muted = false;
 
       // Lightweight ambient particles; generated locally with no external assets.
       const ambient = document.getElementById('ambient');
@@ -144,62 +143,21 @@
         imageFallback.style.display = 'block';
       });
 
-      function playNote(freq, start, duration, volume) {
-        if (!audioCtx || !master || muted) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        const shimmer = audioCtx.createOscillator();
-        const shimmerGain = audioCtx.createGain();
-        osc.type = 'sine'; osc.frequency.value = freq;
-        shimmer.type = 'sine'; shimmer.frequency.value = freq * 2.01;
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(volume, start + 0.035);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
-        shimmerGain.gain.setValueAtTime(0.0001, start);
-        shimmerGain.gain.exponentialRampToValueAtTime(volume * 0.18, start + 0.025);
-        shimmerGain.gain.exponentialRampToValueAtTime(0.0001, start + duration * 0.65);
-        osc.connect(gain); gain.connect(master);
-        shimmer.connect(shimmerGain); shimmerGain.connect(master);
-        osc.start(start); shimmer.start(start);
-        osc.stop(start + duration + 0.03); shimmer.stop(start + duration + 0.03);
-      }
-
       function startMelody() {
-        try {
-          const AudioContext = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContext) return;
-          if (!audioCtx) {
-            audioCtx = new AudioContext();
-            master = audioCtx.createGain();
-            master.gain.value = 0.22;
-            master.connect(audioCtx.destination);
-          }
-          audioCtx.resume();
-          muted = false; master.gain.setTargetAtTime(0.22, audioCtx.currentTime, 0.08);
-          muteBtn.textContent = '♫'; muteBtn.setAttribute('aria-label', 'Mute music');
-          if (melodyTimer) return;
-          // Original gentle harp-like arpeggio in C major; synthesized offline in-browser.
-          const notes = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,
-                         523.25,659.25,783.99,1046.5,880,783.99,659.25,587.33];
-          let step = 0;
-          const playPhrase = () => {
-            if (!audioCtx || muted) return;
-            const now = audioCtx.currentTime + 0.04;
-            for (let j = 0; j < 4; j++) {
-              const idx = (step + j) % notes.length;
-              playNote(notes[idx], now + j * 0.34, 1.05, 0.075);
-            }
-            step = (step + 4) % notes.length;
-          };
-          playPhrase();
-          melodyTimer = window.setInterval(playPhrase, 1360);
-        } catch (_) { /* Audio is optional; the invitation remains fully usable. */ }
+        muted = false;
+        muteBtn.textContent = '♫';
+        muteBtn.setAttribute('aria-label', 'Mute music');
+        bgMusic.play().catch(() => {
+          // Some browsers may require another explicit tap before audio can start.
+          muteBtn.setAttribute('aria-label', 'Play music');
+        });
       }
 
       function stopMelody() {
         muted = true;
-        if (master && audioCtx) master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.05);
-        muteBtn.textContent = '♪'; muteBtn.setAttribute('aria-label', 'Unmute music');
+        bgMusic.pause();
+        muteBtn.textContent = '♪';
+        muteBtn.setAttribute('aria-label', 'Play music');
       }
       muteBtn.addEventListener('click', () => muted ? startMelody() : stopMelody());
 
@@ -220,8 +178,8 @@
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openInvitation(); }
       });
       replayBtn.addEventListener('click', () => {
-        if (melodyTimer) { clearInterval(melodyTimer); melodyTimer = null; }
-        if (audioCtx && master) { master.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04); }
+        bgMusic.pause();
+        bgMusic.currentTime = 0;
         opened = false; muted = false;
         scene.classList.remove('is-open');
         envelope.classList.remove('open');
