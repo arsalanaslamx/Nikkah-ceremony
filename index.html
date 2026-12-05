@@ -158,6 +158,55 @@
     .replay{color:#98703a}
     .mute{border-color:#c6a36b;background:#fffaf1;color:#8b6634;box-shadow:0 3px 12px #80643a22}
     .image-fallback{background:#fbf4e7;color:#49341f}
+    /* Phone-first layout: keep the full invitation readable and avoid clipped edges. */
+    body.invitation-open{align-items:flex-start;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+    @media(max-width:480px){
+      body{padding-left:12px;padding-right:12px}
+      .scene{width:100%;gap:14px}
+      .intro{font-size:10px;letter-spacing:.1em}
+      .envelope-wrap{width:min(88vw,360px)}
+      .opened-card,.details,.closing,.actions{width:100%;max-width:470px}
+      .opened-card{margin-top:0}
+      .opened-card .ivory-card{padding:8px;border-radius:10px}
+      .ivory-frame{padding:20px 13px 17px}
+      .card-host{font-size:clamp(11px,3.5vw,14px);overflow-wrap:anywhere}
+      .card-rule{margin:10px auto}
+      .card-lantern{margin:4px auto 12px}
+      .bride-name{font-size:clamp(29px,9vw,40px)}
+      .groom-name{font-size:clamp(20px,6vw,27px);overflow-wrap:anywhere}
+      .card-date{font-size:clamp(17px,5vw,21px)}
+      .card-times{max-width:270px}
+      .card-times span{font-size:10px;letter-spacing:.08em}
+      .card-times strong{font-size:clamp(17px,5vw,21px)}
+      .card-venue strong{font-size:21px}
+      .card-venue span{font-size:13px}
+      .card-welcome{font-size:13px}
+      .card-contacts{font-size:clamp(10px,3.1vw,13px);overflow-wrap:anywhere}
+      .actions{grid-template-columns:1fr 1fr;gap:8px}
+      .btn{min-height:46px;padding:11px 8px;font-size:12px}
+      .contact{gap:7px}
+      .contact .btn{flex:1 1 calc(50% - 7px);min-height:44px;font-size:11px;padding:9px 6px}
+      .countdown{padding:15px 10px}
+      .countdown h2,.detail-title{font-size:19px}
+      .count-grid{gap:5px}
+      .count-unit{padding:8px 2px}
+      .count-unit strong{font-size:clamp(20px,6vw,24px)}
+      .count-unit span{font-size:8px;letter-spacing:.08em}
+      .event-details{padding:15px 12px}
+      .time-item{padding:11px 5px}
+      .time-item strong{font-size:17px}
+      .time-item span{font-size:9px;letter-spacing:.08em}
+      .closing{padding:14px 8px 5px}
+      .closing p{font-size:15px}
+    }
+    @media(max-width:360px){
+      .ivory-frame{padding:18px 10px 15px}
+      .card-host{font-size:11px}
+      .card-contacts{font-size:10px}
+      .actions{gap:7px}
+      .btn{font-size:11px;padding:10px 6px}
+      .seal{width:62px;height:62px;font-size:14px}
+    }
     @media(max-width:360px){.ivory-frame{padding:21px 14px 17px}.card-host{font-size:11px}.card-contacts{font-size:10px}}
     @media(max-width:360px){body{padding-left:10px;padding-right:10px}.actions{gap:8px}.btn{font-size:12px;padding:10px 8px}.seal{width:62px;height:62px;font-size:15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
@@ -320,6 +369,7 @@
       function openInvitation() {
         if (opened) return;
         opened = true;
+        document.body.classList.add('invitation-open');
         // AudioContext is created/resumed synchronously from the guest's tap gesture.
         startMelody();
         envelope.classList.add('open');
@@ -338,6 +388,7 @@
         bgMusic.currentTime = 0;
         opened = false; muted = false;
         scene.classList.remove('is-open');
+        document.body.classList.remove('invitation-open');
         envelope.classList.remove('open');
         replayBtn.hidden = true;
         window.scrollTo({top:0,behavior:'smooth'});
