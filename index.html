@@ -66,6 +66,31 @@
     .is-open .intro{margin-top:14px}
     .is-open .mute{display:block}
     .is-open .scene{gap:14px}
+
+    .btn:hover{background:#ffffff20;transform:translateY(-2px);box-shadow:0 5px 18px #001d1d55}
+    .btn.primary:hover{background:linear-gradient(135deg,#f4dda0,#d1a34f);box-shadow:0 5px 20px #d9b86d44}
+    .details,.closing{width:min(92vw,440px);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .65s ease .12s,transform .65s ease .12s}
+    .is-open .details,.is-open .closing{opacity:1;transform:none;pointer-events:auto}
+    .countdown{padding:18px 14px;border:1px solid #d9b86d88;border-radius:14px;background:linear-gradient(135deg,#ffffff12,#ffffff06);text-align:center;box-shadow:inset 0 0 24px #e9c77a0b}
+    .eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e9c77a}
+    .countdown h2,.detail-title{margin:7px 0 14px;font-size:21px;font-weight:normal;color:#f7e7bd}
+    .count-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+    .count-unit{padding:9px 3px;border-radius:9px;background:#001f1d66;border:1px solid #d9b86d44}
+    .count-unit strong{display:block;font-size:25px;font-weight:normal;color:#f5d58b;font-variant-numeric:tabular-nums}
+    .count-unit span{display:block;margin-top:3px;font:9px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8d8b5}
+    .event-details{margin-top:12px;padding:18px;border:1px solid #d9b86d66;border-radius:14px;background:#062f2dbb}
+    .detail-title{text-align:center;margin:0 0 15px}
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .time-item{padding:12px 8px;text-align:center;border-radius:10px;background:#ffffff0b}
+    .time-item strong{display:block;color:#f4d58e;font-size:19px;font-weight:normal}
+    .time-item span{display:block;margin-top:5px;font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e6d7b7}
+    .venue{margin-top:15px;text-align:center;line-height:1.55;color:#f4ead2;font-size:14px}
+    .venue b{display:block;color:#f2d48f;font-weight:normal;font-size:17px;margin-bottom:3px}
+    .closing{text-align:center;padding:18px 12px 6px;color:#f4dfad;line-height:1.6}
+    .closing .ornament{font-size:23px;color:#e9c77a;letter-spacing:.35em;animation:softGlow 3s ease-in-out infinite}
+    .closing p{margin:8px 0 3px;font-size:16px;font-style:italic}
+    .closing small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#dfc78f}
+    @keyframes softGlow{50%{opacity:.55;text-shadow:0 0 15px #f1cf7c}}
     @media(max-width:360px){body{padding-left:10px;padding-right:10px}.actions{gap:8px}.btn{font-size:12px;padding:10px 8px}.seal{width:62px;height:62px;font-size:15px}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
@@ -98,6 +123,30 @@
       </div>
     </section>
 
+    <section class="details" id="eventDetails" aria-label="Event details">
+      <div class="countdown">
+        <div class="eyebrow">The celebration begins in</div>
+        <h2>Counting down to our special day</h2>
+        <div class="count-grid" aria-live="off">
+          <div class="count-unit"><strong id="days">--</strong><span>Days</span></div>
+          <div class="count-unit"><strong id="hours">--</strong><span>Hours</span></div>
+          <div class="count-unit"><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div class="count-unit"><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+      </div>
+      <div class="event-details">
+        <h2 class="detail-title">The Evening’s Programme</h2>
+        <div class="timeline">
+          <div class="time-item"><strong>07:30 PM</strong><span>Guest Gathering</span></div>
+          <div class="time-item"><strong>09:00 PM</strong><span>Dinner</span></div>
+        </div>
+        <div class="venue">
+          <b>Ali Palace Banquet</b>
+          Qasimabad, Hyderabad, Pakistan
+        </div>
+      </div>
+    </section>
+
     <section class="actions" id="actions" aria-label="Invitation actions">
       <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=Ali+Palace+Banquet+Qasimabad+Hyderabad" target="_blank" rel="noopener">Open Venue Location</a>
       <a class="btn" href="#" id="calendarBtn">Save Date — 1 Jan 2027</a>
@@ -107,6 +156,11 @@
         <a class="btn" href="tel:+923363033836">Call Adeel Aslam</a>
         <a class="btn" href="https://wa.me/923363033836" target="_blank" rel="noopener">WhatsApp Adeel</a>
       </div>
+    </section>
+    <section class="closing" aria-label="Closing message">
+      <div class="ornament">✧ ❀ ✧</div>
+      <p>Your presence will make our celebration even more special.</p>
+      <small>With love &amp; warm regards · The Soomro Family</small>
     </section>
     <button class="replay" id="replayBtn" type="button" hidden>↺ Replay Envelope</button>
   </main>
@@ -142,6 +196,25 @@
         cardImage.style.display = 'none';
         imageFallback.style.display = 'block';
       });
+
+      // Live countdown to 1 January 2027, 7:30 PM Pakistan Standard Time.
+      const countdownTarget = new Date('2027-01-01T19:30:00+05:00').getTime();
+      function updateCountdown() {
+        let remaining = Math.max(0, countdownTarget - Date.now());
+        const units = [
+          ['days', 86400000],
+          ['hours', 3600000],
+          ['minutes', 60000],
+          ['seconds', 1000]
+        ];
+        for (const [id, size] of units) {
+          const value = Math.floor(remaining / size);
+          document.getElementById(id).textContent = String(value).padStart(2, '0');
+          remaining %= size;
+        }
+      }
+      updateCountdown();
+      window.setInterval(updateCountdown, 1000);
 
       function startMelody() {
         muted = false;
